@@ -9,6 +9,7 @@ services:
         USER root
         RUN apt-get update && apt-get install -y docker-cli
     restart: unless-stopped
+    network_mode: "host"
     volumes:
       - ./models:/app/models
       - ./mcp.json:/app/mcp.json
@@ -17,7 +18,7 @@ services:
       /app/llama-server
       --host 0.0.0.0
       --port 8080
-      --rpc 192.168.1.235:50052
+      --rpc 10.42.0.151:50052
       --models-dir /app/models
       --mcp-servers-config /app/mcp.json
       -c 71680
@@ -30,8 +31,6 @@ services:
       --tools all
       --allow-unauthenticated-tools
       --tools-runtime docker:docker.io/docker/sandbox-templates:claude-code
-    ports:
-      - "8080:8080"
     gpus: all
   duckduckgo-mcp:
     image: duckduckgo-mcp:latest
