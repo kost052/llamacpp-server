@@ -1,0 +1,15 @@
+name: llamacpp
+
+services:
+  main:
+    image: evilfreelancer/llama.cpp-rpc:latest-cuda
+    restart: "unless-stopped"
+    environment:
+      APP_MODE: backend
+      APP_MEM: 12000
+      APP_CACHE: "true"
+    volumes:
+      - rpc-cache:/root/.cache/llama.cpp
+    ports:
+      - "50052:50052"
+    gpus: all

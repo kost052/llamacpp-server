@@ -1,0 +1,47 @@
+name: llamacpp
+
+services:
+  main:
+    image: llamacpp-server:latest
+    build:
+      dockerfile_inline: |
+        FROM evilfreelancer/llama.cpp-rpc:latest-cuda
+        USER root
+        RUN apt-get update && apt-get install -y docker-cli
+    restart: unless-stopped
+    volumes:
+      - ./models:/app/models
+      - ./mcp.json:/app/mcp.json
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: >
+      /app/llama-server
+      --host 0.0.0.0
+      --port 8080
+      --rpc 192.168.1.235:50052
+      --models-dir /app/models
+      --mcp-servers-config /app/mcp.json
+      -c 71680
+      -ngl 99 
+      -fa on
+      --cache-type-k q8_0 --cache-type-v q8_0
+      --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0
+      --presence-penalty 1.5
+      --jinja
+      --tools all
+      --allow-unauthenticated-tools
+      --tools-runtime docker:docker.io/docker/sandbox-templates:claude-code
+    ports:
+      - "8080:8080"
+    gpus: all
+  duckduckgo-mcp:
+    image: duckduckgo-mcp:latest
+    build:
+      dockerfile_inline: |
+        FROM python:3.13-slim
+        RUN pip install --no-cache-dir --upgrade pip \
+            && pip install --no-cache-dir "duckduckgo-mcp-server[browser]"
+        CMD ["python", "-m", "duckduckgo_mcp_server.server"]
+
+
+
+  

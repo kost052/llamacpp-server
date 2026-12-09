@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "duckduckgo": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e", "DDG_SEARCH_BACKEND=curl",
+        "duckduckgo-mcp:latest"
+      ]
+    }
+  }
+}
