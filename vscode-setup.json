@@ -1,0 +1,18 @@
+[
+	{
+		"name": "Local",
+		"vendor": "customendpoint",
+		"apiType": "chat-completions",
+		"models": [
+			{
+				"id": "Qwen3.6-35B-A3B-UD-Q4_K_S",
+				"name": "Qwen3.6 35B-A3B",
+				"url": "http://localhost:8080/v1/",
+				"toolCalling": true,
+				"vision": false,
+				"maxInputTokens": 72000,
+				"maxOutputTokens": 30000
+			}
+		]
+	}
+]
