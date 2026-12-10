@@ -1,14 +1,16 @@
 {
   "mcpServers": {
-    "duckduckgo": {
+    "searxng": {
       "command": "docker",
       "args": [
-        "run",
-        "-i",
-        "--rm",
-        "-e", "DDG_SEARCH_BACKEND=curl",
-        "duckduckgo-mcp:latest"
-      ]
+        "run", "-i", "--rm",
+        "--network", "host",
+        "-e", "SEARXNG_URL",
+        "isokoliuk/mcp-searxng:latest"
+      ],
+      "env": {
+        "SEARXNG_URL": "http://localhost:8080"
+      }
     }
   }
 }

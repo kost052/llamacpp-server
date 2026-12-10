@@ -1,0 +1,9 @@
+use_default_settings: true
+
+server:
+  secret_key: "2343948759074"
+
+search:
+  formats:
+    - html
+    - json

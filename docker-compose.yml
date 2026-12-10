@@ -11,35 +11,31 @@ services:
     restart: unless-stopped
     network_mode: "host"
     volumes:
-      - ./models:/app/models
-      - ./mcp.json:/app/mcp.json
-      - /var/run/docker.sock:/var/run/docker.sock
+      - ./models:/app/models:ro
+      - ./mcp.json:/app/mcp.json:ro
+      - ./models.ini:/app/models.ini:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
     command: >
       /app/llama-server
       --host 0.0.0.0
-      --port 8080
+      --port 80
       --rpc 10.42.0.151:50052
       --models-dir /app/models
+      --models-preset /app/models.ini
       --mcp-servers-config /app/mcp.json
-      -c 71680
-      -ngl 99 
-      -fa on
-      --cache-type-k q8_0 --cache-type-v q8_0
-      --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0
-      --presence-penalty 1.5
-      --jinja
       --tools all
       --allow-unauthenticated-tools
       --tools-runtime docker:docker.io/docker/sandbox-templates:claude-code
     gpus: all
-  duckduckgo-mcp:
-    image: duckduckgo-mcp:latest
-    build:
-      dockerfile_inline: |
-        FROM python:3.13-slim
-        RUN pip install --no-cache-dir --upgrade pip \
-            && pip install --no-cache-dir "duckduckgo-mcp-server[browser]"
-        CMD ["python", "-m", "duckduckgo_mcp_server.server"]
+  searxng:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./searxng-settings.yml:/etc/searxng/settings.yml:ro
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8080/
 
 
 
